@@ -1,4 +1,5 @@
-
+-- Вариант 26. Выполнить после 01_CREATE_TABLE.sql.
+-- Альтернативный способ заполнения: используйте этот файл ИЛИ импорт CSV, не оба.
 BEGIN;
 
 INSERT INTO correspondence (tracking_number, correspondence_type_id, weight_g, length_cm, width_cm, height_cm, sender_id, stamp_amount) VALUES
@@ -23,10 +24,11 @@ INSERT INTO correspondence_receipt (post_office_id, tracking_number, accepted_at
     (105, 10000000000007, '2026-11-23 08:30:00', 15000.00, 980.00, TRUE, '2026-11-23 19:00:00'),
     (103, 10000000000008, '2026-11-24 13:15:00', 2000.00, 560.00, TRUE, '2026-11-25 08:20:00'),
     (104, 10000000000009, '2026-11-25 16:55:00', 0.00, 280.00, FALSE, NULL),
-    (105, 10000000000010, '2026-11-26 10:05:00', 0.00, 165.00, FALSE, NULL);
+    (105, 10000000000010, '2026-11-26 10:05:00', 0.00, 165.00, FALSE, NULL),
+    (106, 10000000000002, '2026-11-19 10:30:00', 5000.00, 420.00, FALSE, '2026-11-28 11:00:00');
 
 COMMIT;
 
-
+-- После явной вставки трек-номеров синхронизируем IDENTITY для следующих записей.
 SELECT setval(pg_get_serial_sequence('correspondence', 'tracking_number'),
               (SELECT MAX(tracking_number) FROM correspondence));
